@@ -3,6 +3,11 @@ title = "Golem 1.5 features - Part 9: Agent skills"
 date = 2026-04-18T11:50:00Z
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "golem-1.5", "ai"]
+
+[extra]
+series = "golem-1-5"
+series_part = 9
+series_title = "Agent skills"
 +++
 
 ## Introduction

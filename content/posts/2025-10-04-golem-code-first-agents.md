@@ -3,6 +3,11 @@ title = "Golem 1.3's code-first TypeScript agents"
 
 [taxonomies]
 tags = ["typescript", "golem", "wasm"]
+
+[extra]
+series = "golem-1-3"
+series_part = 2
+series_title = "Code-first TypeScript agents"
 +++
 
 

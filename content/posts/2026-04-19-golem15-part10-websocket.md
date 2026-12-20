@@ -1,8 +1,12 @@
 +++
 title = "Golem 1.5 features - Part 10: WebSocket client"
-date = 2026-04-18T11:50:00Z
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "golem-1.5", "websocket"]
+
+[extra]
+series = "golem-1-5"
+series_part = 10
+series_title = "WebSocket client"
 +++
 
 ## Introduction

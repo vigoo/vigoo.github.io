@@ -3,6 +3,11 @@ title = "Golem 1.5 features - Part 1: Code-first routes"
 
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "code-first", "golem-1.5"]
+
+[extra]
+series = "golem-1-5"
+series_part = 1
+series_title = "Code-first routes"
 +++
 
 ## Introduction

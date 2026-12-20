@@ -2,6 +2,11 @@
 title = "Golem 1.5 features - Part 7: Configuration and Secrets"
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "golem-1.5", "code-first"]
+
+[extra]
+series = "golem-1-5"
+series_part = 7
+series_title = "Configuration and Secrets"
 +++
 
 ## Introduction

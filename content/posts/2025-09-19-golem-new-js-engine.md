@@ -3,6 +3,11 @@ title = "Golem 1.3's new JavaScript engine"
 
 [taxonomies]
 tags = ["rust", "golem", "wasm", "javascript", "codegen"]
+
+[extra]
+series = "golem-1-3"
+series_part = 1
+series_title = "New JavaScript engine"
 +++
 
 As we are rapidly approaching the release data for Golem 1.3, a major update, I'm going to publish a series of small posts talking about some of the technical details of this new release. In this first one, let's talk about the _new JavaScript engine_.

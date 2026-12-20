@@ -3,6 +3,11 @@ title = "prox part 4 - simplified redesign"
 
 [taxonomies]
 tags = ["prox", "scala", "redesign"]
+
+[extra]
+series = "prox"
+series_part = 4
+series_title = "simplified redesign"
 +++
 
 ## Blog post series

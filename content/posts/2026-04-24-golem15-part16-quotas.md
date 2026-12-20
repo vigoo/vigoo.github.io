@@ -2,6 +2,11 @@
 title = "Golem 1.5 features - Part 16: Quotas"
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "golem-1.5"]
+
+[extra]
+series = "golem-1-5"
+series_part = 16
+series_title = "Quotas"
 +++
 
 ## Introduction

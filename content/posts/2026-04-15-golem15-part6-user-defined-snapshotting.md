@@ -2,6 +2,11 @@
 title = "Golem 1.5 features - Part 6: User-defined snapshotting"
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "golem-1.5", "durability"]
+
+[extra]
+series = "golem-1-5"
+series_part = 6
+series_title = "User-defined snapshotting"
 +++
 
 ## Introduction

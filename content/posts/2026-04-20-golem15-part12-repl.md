@@ -3,6 +3,11 @@ title = "Golem 1.5 features - Part 12: REPL"
 date = 2026-04-20T20:00:00Z
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "golem-1.5", "repl", "typescript"]
+
+[extra]
+series = "golem-1-5"
+series_part = 12
+series_title = "REPL"
 +++
 
 ## Introduction

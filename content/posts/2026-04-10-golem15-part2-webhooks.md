@@ -3,6 +3,11 @@ title = "Golem 1.5 features - Part 2: Webhooks"
 
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "code-first", "golem-1.5"]
+
+[extra]
+series = "golem-1-5"
+series_part = 2
+series_title = "Webhooks"
 +++
 
 ## Introduction

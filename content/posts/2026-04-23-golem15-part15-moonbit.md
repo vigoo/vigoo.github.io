@@ -2,6 +2,11 @@
 title = "Golem 1.5 features - Part 15: MoonBit"
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "golem-1.5", "moonbit"]
+
+[extra]
+series = "golem-1-5"
+series_part = 15
+series_title = "MoonBit"
 +++
 
 ## Introduction

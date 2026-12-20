@@ -3,6 +3,11 @@ title = "Golem 1.5 features - Part 17: Semantic retry policies"
 date = 2026-04-24T16:00:00Z
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "golem-1.5"]
+
+[extra]
+series = "golem-1-5"
+series_part = 17
+series_title = "Semantic retry policies"
 +++
 
 ## Introduction

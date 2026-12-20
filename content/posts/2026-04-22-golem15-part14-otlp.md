@@ -2,6 +2,11 @@
 title = "Golem 1.5 features - Part 14: OpenTelemetry"
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "golem-1.5", "OTLP"]
+
+[extra]
+series = "golem-1-5"
+series_part = 14
+series_title = "OpenTelemetry"
 +++
 
 ## Introduction

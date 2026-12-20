@@ -1,6 +1,8 @@
-<li>
+{% set is_video = page.taxonomies?.tags and "video" in page.taxonomies.tags %}
+<li{% if is_video %} class="post-video"{% endif %}>
     <article>
-        <h3><a href="{{ page.permalink }}">{{ page.title }}</a></h3>
+        {% if is_video %}<span class="video-icon" title="Video" aria-label="Video"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg></span>{% endif %}
+        <h3><a href="{{ page.permalink }}">{% if is_video %}{{ page.title | replace(from="[Video] ", to="") }}{% else %}{{ page.title }}{% endif %}</a></h3>
         <time class="post-date" datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%B %-d, %Y") }}</time>
         {% for tag in page.taxonomies.tags %}
         {% set tag_url = get_taxonomy_url(kind="tags", name=tag, lang=page.lang) %}

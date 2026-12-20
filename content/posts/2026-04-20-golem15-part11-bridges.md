@@ -2,6 +2,11 @@
 title = "Golem 1.5 features - Part 11: Bridge libraries"
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "golem-1.5", "codegen"]
+
+[extra]
+series = "golem-1-5"
+series_part = 11
+series_title = "Bridge libraries"
 +++
 
 ## Introduction

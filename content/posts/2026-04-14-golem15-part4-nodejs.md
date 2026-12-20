@@ -2,6 +2,11 @@
 title = "Golem 1.5 features - Part 4: Node.js compatibility"
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "typescript", "golem-1.5", "nodejs"]
+
+[extra]
+series = "golem-1-5"
+series_part = 4
+series_title = "Node.js compatibility"
 +++
 
 ## Introduction

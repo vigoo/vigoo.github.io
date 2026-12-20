@@ -1,0 +1,113 @@
+{% set_global prev_year = 0 %}
+{% set_global skip_until = 0 %}
+{% if not group_by_year %}
+<ul>
+{% endif %}
+{% for page in list_pages %}
+    {% if loop.index0 >= skip_until %}
+        {% set series_id = page.extra?.series | default(value="") %}
+        {% set_global run_len = 0 %}
+        {% if series_id != "" %}
+            {% set_global run_done = false %}
+            {% for p in list_pages[loop.index0:] %}
+                {% if not run_done %}
+                    {% if p.extra?.series == series_id %}
+                        {% set_global run_len = run_len + 1 %}
+                    {% else %}
+                        {% set_global run_done = true %}
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+        {% if group_by_year and page.year != prev_year %}
+            {% if prev_year != 0 %}</ul>{% endif %}
+            <h2>{{ page.year }}</h2>
+            <ul>
+            {% set_global prev_year = page.year %}
+        {% endif %}
+
+        {% if run_len >= 2 %}
+            {% set group_pages = list_pages[loop.index0:loop.index0 + run_len] %}
+            {% set_global skip_until = loop.index0 + run_len %}
+            {% set newest = group_pages[0] %}
+            {% set oldest = group_pages[run_len - 1] %}
+            {% set same_year = oldest.year == newest.year %}
+            {% set same_month = same_year and (oldest.date | date(format="%m")) == (newest.date | date(format="%m")) %}
+            {% set series_heading = config.extra?.series[series_id]?.title | default(value=series_id) %}
+
+            {# Hoist tags present on every post in this series to the series header #}
+            {% set_global shared_tags_key = "|" %}
+            {% if newest.taxonomies?.tags %}
+                {% for tag in newest.taxonomies.tags %}
+                    {% set_global in_all = true %}
+                    {% for gp in group_pages %}
+                        {% if not gp.taxonomies?.tags or tag not in gp.taxonomies.tags %}
+                            {% set_global in_all = false %}
+                        {% endif %}
+                    {% endfor %}
+                    {% if in_all %}
+                        {% set_global shared_tags_key = shared_tags_key ~ tag ~ "|" %}
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+
+            <li class="post-series">
+                <div class="series-header">
+                    <span class="series-title">{{ series_heading }}</span>
+                    <span class="series-badge">Series</span>
+                    <span class="series-meta">
+                        <span class="series-count">{{ run_len }} parts</span>
+                        <span class="series-sep" aria-hidden="true">&middot;</span>
+                        <span class="series-dates">
+                            {%- if same_month -%}
+                                <time datetime="{{ oldest.date | date(format='%Y-%m-%d') }}">{{ oldest.date | date(format="%B %-d") }}</time>&ndash;<time datetime="{{ newest.date | date(format='%Y-%m-%d') }}">{{ newest.date | date(format="%-d, %Y") }}</time>
+                            {%- elif same_year -%}
+                                <time datetime="{{ oldest.date | date(format='%Y-%m-%d') }}">{{ oldest.date | date(format="%B %-d") }}</time> &ndash; <time datetime="{{ newest.date | date(format='%Y-%m-%d') }}">{{ newest.date | date(format="%B %-d, %Y") }}</time>
+                            {%- else -%}
+                                <time datetime="{{ oldest.date | date(format='%Y-%m-%d') }}">{{ oldest.date | date(format="%B %Y") }}</time> &ndash; <time datetime="{{ newest.date | date(format='%Y-%m-%d') }}">{{ newest.date | date(format="%B %Y") }}</time>
+                            {%- endif -%}
+                        </span>
+                    </span>
+                    {% if shared_tags_key != "|" %}
+                    <span class="series-tags">
+                        {% for tag in newest.taxonomies.tags %}
+                            {% set needle = "|" ~ tag ~ "|" %}
+                            {% if needle in shared_tags_key %}
+                            {% set tag_url = get_taxonomy_url(kind="tags", name=tag, lang=newest.lang) %}
+                            <span class="post-tag"><a href="{{ tag_url }}">{{ tag }}</a></span>
+                            {% endif %}
+                        {% endfor %}
+                    </span>
+                    {% endif %}
+                </div>
+                <ol class="series-posts" reversed>
+                    {% for sp in group_pages %}
+                    <li class="series-post">
+                        <article>
+                            {% if sp.extra?.series_part %}<span class="series-part" title="Part {{ sp.extra.series_part }}">#{{ sp.extra.series_part }}</span>{% endif %}
+                            <h3><a href="{{ sp.permalink }}">{{ sp.extra?.series_title | default(value=sp.title) }}</a></h3>
+                            <time class="post-date" datetime="{{ sp.date | date(format='%Y-%m-%d') }}">{% if same_year %}{{ sp.date | date(format="%b %-d") }}{% else %}{{ sp.date | date(format="%b %-d, %Y") }}{% endif %}</time>
+                            {% if sp.taxonomies?.tags %}
+                            {% for tag in sp.taxonomies.tags %}
+                                {% set needle = "|" ~ tag ~ "|" %}
+                                {% if needle not in shared_tags_key %}
+                                {% set tag_url = get_taxonomy_url(kind="tags", name=tag, lang=sp.lang) %}
+                                <span class="post-tag"><a href="{{ tag_url }}">{{ tag }}</a></span>
+                                {% endif %}
+                            {% endfor %}
+                            {% endif %}
+                            <span class="post-word-count">{{ sp.word_count }} words</span>
+                        </article>
+                    </li>
+                    {% endfor %}
+                </ol>
+            </li>
+        {% else %}
+            {% include "partials/post-list-item.html" %}
+        {% endif %}
+    {% endif %}
+{% endfor %}
+{% if not group_by_year or prev_year != 0 %}
+</ul>
+{% endif %}

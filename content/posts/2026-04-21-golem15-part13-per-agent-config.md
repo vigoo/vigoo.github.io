@@ -2,6 +2,11 @@
 title = "Golem 1.5 features - Part 13: Per-agent configuration"
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "golem-1.5"]
+
+[extra]
+series = "golem-1-5"
+series_part = 13
+series_title = "Per-agent configuration"
 +++
 
 ## Introduction

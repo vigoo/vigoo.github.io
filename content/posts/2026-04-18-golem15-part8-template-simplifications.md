@@ -3,6 +3,11 @@ title = "Golem 1.5 features - Part 8: Template simplifications and automatic upd
 date = 2026-04-18T11:45:00Z
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "golem-1.5"]
+
+[extra]
+series = "golem-1-5"
+series_part = 8
+series_title = "Template simplifications and automatic updates"
 +++
 
 ## Introduction

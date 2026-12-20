@@ -3,6 +3,11 @@ title = "Golem 1.5 features - Part 3: MCP"
 
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "code-first", "golem-1.5", "mcp"]
+
+[extra]
+series = "golem-1-5"
+series_part = 3
+series_title = "MCP"
 +++
 
 ## Introduction

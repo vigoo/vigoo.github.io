@@ -3,6 +3,11 @@ title = "Golem 1.5 features - Part 5: Scala support"
 date = 2026-04-14T20:45:00Z
 [taxonomies]
 tags = ["golem", "durable-execution", "agents", "scala", "golem-1.5"]
+
+[extra]
+series = "golem-1-5"
+series_part = 5
+series_title = "Scala support"
 +++
 
 ## Introduction

@@ -126,6 +126,7 @@
             <nav>
                 <ul>
                     <li><a href="/">Home</a></li>
+                    <li><a href="/videos">Videos</a></li>
                     <li><a href="/tags">Tags</a></li>
                     <li><a href="/archive">Archive</a></li>
                     <li><a href="/about">About</a></li>
@@ -146,13 +147,15 @@
         <section class="post-list">
             <h2>Recent blog posts</h2>
             {% set posts = get_section(path="posts/_index.md") %}
-            <ul>
+            {% set_global recent_count = 0 %}
             {% for page in posts.pages %}
                 {% if page.year >= 2018 %}
-                {% include "partials/post-list-item.html" %}
+                    {% set_global recent_count = recent_count + 1 %}
                 {% endif %}
             {% endfor %}
-            </ul>
+            {% set list_pages = posts.pages[:recent_count] %}
+            {% set group_by_year = false %}
+            {% include "partials/post-list-grouped.html" %}
         </section>
         <a href="/archive" class="all-posts-link">...all posts...</a>
         {% endblock %}

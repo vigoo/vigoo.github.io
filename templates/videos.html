@@ -1,0 +1,17 @@
+{% extends "index.html" %}
+{% block rss %}
+  <link rel="alternate" type="application/atom+xml" title="Atom" href="{{ get_url(path='/tags/video/atom.xml', trailing_slash=false) }}">
+{% endblock rss %}
+{% block main %}
+<section class="post-list">
+    <h1>Videos</h1>
+    {% set all_posts = get_section(path="posts/_index.md") %}
+    <ul>
+    {% for page in all_posts.pages %}
+        {% if page.taxonomies?.tags and "video" in page.taxonomies.tags %}
+        {% include "partials/post-list-item.html" %}
+        {% endif %}
+    {% endfor %}
+    </ul>
+</section>
+{% endblock %}

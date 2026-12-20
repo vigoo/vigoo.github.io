@@ -3,6 +3,11 @@ title = "prox part 2 - akka streams with cats effect"
 
 [taxonomies]
 tags = ["prox", "scala", "akka", "effects"]
+
+[extra]
+series = "prox"
+series_part = 2
+series_title = "akka streams with cats effect"
 +++
 
 ## Blog post series
