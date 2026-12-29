@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="color-scheme" content="light dark">
+        <meta name="robots" content="index, follow">
+        <title>Blood Components</title>
+
+        
+        
+        
+        
+        <meta name="description" content="The Blood programming language was published a week ago. Its first release already supported compiling to WASM so I immediately wanted to make it work with Gole…">
+
+        
+        <meta name="author" content="Daniel Vigovszky">
+        
+
+        
+        <link rel="canonical" href="https://blog.vigoo.dev/posts/blood-components/">
+        
+
+        <meta property="og:site_name" content="vigoo&#39;s software development blog">
+        <meta property="og:type" content="article">
+        <meta property="og:title" content="Blood Components">
+        <meta property="og:description" content="The Blood programming language was published a week ago. Its first release already supported compiling to WASM so I immediately wanted to make it work with Gole…">
+        
+        <meta property="og:url" content="https://blog.vigoo.dev/posts/blood-components/">
+        
+        
+        <meta property="article:published_time" content="2026-12-29T00:00:00+00:00">
+        
+        <meta name="twitter:card" content="summary">
+
+        
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": "Blood Components",
+            "datePublished": "2026-12-29T00:00:00+00:00",
+            "url": "https://blog.vigoo.dev/posts/blood-components/",
+            "mainEntityOfPage": "https://blog.vigoo.dev/posts/blood-components/",
+            "author": {
+                "@type": "Person",
+                "name": "Daniel Vigovszky",
+                "url": "https://blog.vigoo.dev/about/"
+            },
+            "keywords": ["blood","wasm"]
+        }
+        </script>
+        
+        
+
+        
+        <link rel="alternate" type="application/atom+xml" title="Atom" href="https://blog.vigoo.dev/atom.xml">
+        
+
+        <script type="speculationrules">
+        {
+            "prefetch": [
+                { "source": "document", "where": { "href_matches": "/*" }, "eagerness": "moderate" }
+            ],
+            "prerender": [
+                { "source": "document", "where": { "href_matches": "/posts/*" }, "eagerness": "moderate" }
+            ]
+        }
+        </script>
+
+        <link rel="preload" as="font" type="font/woff2" href="https://blog.vigoo.dev/fonts/poppins-400-latin.woff2" crossorigin>
+        <link rel="preload" as="font" type="font/woff2" href="https://blog.vigoo.dev/fonts/poppins-700-latin.woff2" crossorigin>
+        <link rel="preload" as="font" type="font/woff2" href="https://blog.vigoo.dev/fonts/fira-code-400-latin.woff2" crossorigin>
+        <link rel="preload" as="font" type="font/woff2" href="https://blog.vigoo.dev/fonts/iosevka-term-latin-400.woff2" crossorigin>
+        <link rel="preload" as="font" type="font/woff2" href="https://blog.vigoo.dev/fonts/iosevka-term-latin-700.woff2" crossorigin>
+        <link rel="stylesheet" href="https://blog.vigoo.dev/fonts/fonts.css">
+        <link rel="stylesheet" href="https://blog.vigoo.dev/style.css">
+        <link rel="stylesheet" href="https://blog.vigoo.dev/giallo-light.css" media="(prefers-color-scheme: light)">
+        <link rel="stylesheet" href="https://blog.vigoo.dev/giallo-dark.css" media="(prefers-color-scheme: dark)">
+        <script>
+        (function () {
+            var theme;
+            try {
+                theme = localStorage.getItem("theme");
+            } catch (e) {}
+            if (theme !== "light" && theme !== "dark") {
+                theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.setAttribute("data-theme", theme);
+            var light = document.querySelector('link[href*="giallo-light"]');
+            var dark = document.querySelector('link[href*="giallo-dark"]');
+            if (light && dark) {
+                light.media = theme === "dark" ? "not all" : "all";
+                dark.media = theme === "dark" ? "all" : "not all";
+            }
+        })();
+        </script>
+    </head>
+<body>
+    
+    <header class="hdr">
+        <div class="hdr-inner">
+            
+            <p class="site-title"><a href="/">vigoo&#39;s software development blog</a></p>
+            
+            <nav>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/videos">Videos</a></li>
+                    <li><a href="/tags">Tags</a></li>
+                    <li><a href="/archive">Archive</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li>
+                        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
+                            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+
+    <main>
+        
+    <article class="post">
+        <header>
+            <h1>Blood Components</h1>
+            <p class="posted-on">Posted on <time datetime="2026-12-29">December 29, 2026</time></p>
+        </header>
+
+        <p>The <a rel="external" href="https://blood-lang.org">Blood programming language</a> was published a week ago. Its first release already supported compiling to <strong>WASM</strong> so I immediately wanted to make it work with <a rel="external" href="https://golem.cloud">Golem</a>. A lot of the language's features map nicely to Golem's features, and I am quite excited to have this new, fast language among the set of supported languages for writing applications with durable actors running on Golem. The first version of the <a rel="external" href="https://golemcloud.github.io/blood-golem/">Blood Golem SDK</a> was working about half a day later - it covers almost everything that our officially supported languages can do.</p>
+<h2 id="the-hacks">The hacks</h2>
+<p>The truth is that the <strong>foundation</strong> of this first version of blood-golem is quite hacky, as its <a rel="external" href="https://golemcloud.github.io/blood-golem/reference/temporary-parts.html">documentation page also explains</a>.</p>
+<p>The current official blood compiler can emit <strong>core WASM modules</strong> and every call to a WASM import is blocking.</p>
+<p>On the other hand, Golem is built on the latest version of the <a rel="external" href="https://component-model.bytecodealliance.org">WASM Component Model</a>. Golem apps are WASM <strong>components</strong> - self-describing their imports and exports in a high level typed interface definition that includes <strong>async</strong> functions, futures and streams in their signatures.</p>
+<p>This initial blood-golem version worked around this difference with a forked <code>wit-bindgen</code> version that generated direct low-level core wasm bindings for all the wasi-p3 interfaces of Golem, used <code>wasm-tools</code> to convert blood's emitted WASM module into a WASM component, and then used binaryen's <code>asyncify</code> to rewrite the blocking code in a way that async somewhat works.</p>
+<p>The result <strong>works</strong> - but it is definitely not how I wish this amazing new language would support the world of WASM components!</p>
+<h2 id="real-support">Real support</h2>
+<p>So I forked <code>blood</code> and made some changes to make this nicer, with the hope that eventually this can be upstreamed, or at least inspire the official version of the compiler.</p>
+<p>The forked Blood compiler implements support for WASI (the WebAssembly System Interface) and the Component Model on three distinct levels:</p>
+<h3 id="better-support-for-core-wasm-modules-and-wasi-p1">Better support for core WASM modules and WASI-P1</h3>
+<p>This is an extension of blood's existing capabilities. The output is still a WASM module but everything that can be implemented on the WASI-P1 interface in the standard library is implemented, and it is easier to add custom WASM imports in the code.</p>
+<p>The following standard library services are provided by WASI:</p>
+<ul>
+<li><code>Stdio</code></li>
+<li><code>Env</code></li>
+<li><code>args</code></li>
+<li><code>Fs</code></li>
+<li><code>Clock</code></li>
+<li><code>Random</code></li>
+<li><code>Poll</code></li>
+</ul>
+<p>The <code>@wasm_import</code> and <code>@wasm_export</code> directives can bind functions to core WASM exports and imports:</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="Blood"><span class="giallo-l"><span class="z-l-7 z-l-i z-d-4 z-d-i">// Custom core Wasm host import + export</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">namespace</span><span> host_math;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-7 z-l-i z-d-4 z-d-i">// Importing a `log_i32` function provided by the host</span></span>
+<span class="giallo-l"><span>@</span><span>target</span><span>(</span><span>os: </span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">wasm</span><span class="z-l-4 z-d-5">&quot;</span><span>)</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">priv</span><span class="z-l-8 z-d-7"> shareable</span><span class="z-l-8 z-d-7"> extern</span><span class="z-l-8 z-d-7"> service</span><span class="z-l-9 z-d-10"> HostLog</span><span> {</span></span>
+<span class="giallo-l"><span>    @</span><span>wasm_import</span><span>(</span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">env</span><span class="z-l-4 z-d-5">&quot;</span><span>, </span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">log_i32</span><span class="z-l-4 z-d-5">&quot;</span><span>)</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> log</span><span>(value: </span><span class="z-l-2 z-d-10">i32</span><span>);</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-7 z-l-i z-d-4 z-d-i">// Exporting an add_and_log function to be called by the host</span></span>
+<span class="giallo-l"><span>@</span><span>wasm_export</span><span>(</span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">add_and_log</span><span class="z-l-4 z-d-5">&quot;</span><span>)</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">pub</span><span class="z-l-8 z-d-7"> fn</span><span class="z-l-3 z-d-3"> add_and_log</span><span>(a: </span><span class="z-l-2 z-d-10">i32</span><span>, b: </span><span class="z-l-2 z-d-10">i32</span><span>) </span><span>-&gt;</span><span class="z-l-2 z-d-10"> i32</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    let</span><span> sum </span><span>=</span><span> a </span><span>+</span><span> b</span></span>
+<span class="giallo-l"><span>    </span></span>
+<span class="giallo-l"><span class="z-l-7 z-l-i z-d-4 z-d-i">    // Calling the import (conditionally)</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    if</span><span> std</span><span>.</span><span>os</span><span>.</span><span class="z-l-3 z-d-3">wasm_env</span><span>(</span><span>)</span><span class="z-l-8 z-d-7"> is</span><span class="z-l-11 z-d-9"> .WasiP1</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">        provide</span><span> { </span><span class="z-l-9 z-d-10">HostLog</span><span> } { </span><span class="z-l-9 z-d-10">HostLog</span><span>.</span><span class="z-l-3 z-d-3">log</span><span>(sum) }</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>    sum</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>We can compile a standalone WebAssembly file depending on the <code>wasi-p1</code> CLI interfaces with:</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-l-3 z-d-3">blood</span><span class="z-l-4 z-d-5"> build</span><span class="z-l-4 z-d-5"> app.main</span><span class="z-l-6 z-d-8"> -</span><span class="z-l-6 z-d-8">-target</span><span class="z-l-4 z-d-5"> wasm32-wasip1</span><span class="z-l-6 z-d-8"> -</span><span class="z-l-6 z-d-8">o</span><span class="z-l-4 z-d-5"> app-p1.wasm</span></span></code></pre>
+<p>Or we can create a custom wasm module that has no <code>main</code> entrypoint and only exports its <code>@wasm_export</code>s:</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-l-3 z-d-3">blood</span><span class="z-l-4 z-d-5"> build</span><span class="z-l-4 z-d-5"> host_math.add_and_log</span><span class="z-l-6 z-d-8"> -</span><span class="z-l-6 z-d-8">-target</span><span class="z-l-4 z-d-5"> wasm32-wasip1</span><span class="z-l-6 z-d-8"> -</span><span class="z-l-6 z-d-8">-emit</span><span class="z-l-4 z-d-5"> cdylib</span><span class="z-l-6 z-d-8"> -</span><span class="z-l-6 z-d-8">o</span><span class="z-l-4 z-d-5"> math.wasm</span></span></code></pre><h3 id="component-model-and-wasi-p2-support">Component Model and WASI-P2 support</h3>
+<p>When selecting the <code>wasm32-wasip2</code> compilation target, the final result is no longer a WASM module but a WASM <strong>component</strong>, and imports and exports are defined on the higher level of WIT interfaces. WIT interfaces map to services and every WIT type maps to the proper high-level Blood type. The standard library is implemented on top of the latest (0.2.6) WASI-P2 interfaces, including sockets and HTTP.</p>
+<p>This means in addition to the previously mentioned standard library services, the following services are also implemented via <code>wasi-p2</code> imports:</p>
+<ul>
+<li>TCP/UDP <code>Net</code></li>
+<li><code>Dns</code></li>
+<li><code>http.Client</code></li>
+</ul>
+<p>For example, the following code uses the <code>wasi-http</code> and other <code>wasi-p2</code> interfaces when compiled to a WASM component:</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="Blood"><span class="giallo-l"><span class="z-l-8 z-d-7">namespace</span><span> fetch_demo;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">pub</span><span class="z-l-8 z-d-7"> fn</span><span class="z-l-3 z-d-3"> main</span><span>() </span><span>-&gt;</span><span class="z-l-2 z-d-10"> u8</span><span class="z-l-8 z-d-7"> needs</span><span> { std</span><span>.</span><span>sys</span><span class="z-l-11 z-d-9">.Stdio</span><span> } {</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    provide</span><span> { http</span><span class="z-l-11 z-d-9">.Client</span><span class="z-l-11 z-d-9">.WasiP2</span><span> } {</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">        try</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">            let</span><span> req </span><span>=</span><span> http</span><span class="z-l-11 z-d-9">.ClientRequest</span><span>.</span><span class="z-l-3 z-d-3">get</span><span>(</span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">https://example.com/</span><span class="z-l-4 z-d-5">&quot;</span><span>)</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">            let</span><span> resp </span><span>=</span><span> http</span><span class="z-l-11 z-d-9">.Client</span><span>.</span><span class="z-l-3 z-d-3">execute</span><span>(req)</span><span>?</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">            let</span><span> _ </span><span>=</span><span class="z-l-8 z-d-7"> try</span><span> std</span><span>.</span><span>sys</span><span class="z-l-11 z-d-9">.Stdio</span><span>.</span><span class="z-l-3 z-d-3">write_out</span><span>(</span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">status=</span><span class="z-l-10 z-d-7">${</span><span class="z-l-4">resp</span><span>.</span><span class="z-l-4">status</span><span class="z-l-10 z-d-7">}</span><span class="z-l-4 z-d-5"> bytes=</span><span class="z-l-10 z-d-7">${</span><span class="z-l-4">resp</span><span>.</span><span class="z-l-4">body</span><span>.</span><span class="z-l-3 z-d-3">len</span><span class="z-l-4">()</span><span class="z-l-10 z-d-7">}</span><span class="z-l-2 z-d-1">\n</span><span class="z-l-4 z-d-5">&quot;</span><span>)</span></span>
+<span class="giallo-l"><span class="z-l-6 z-d-8">            0u8</span></span>
+<span class="giallo-l"><span>        } </span><span class="z-l-8 z-d-7">catch</span><span> {</span></span>
+<span class="giallo-l"><span>            e </span><span>=&gt;</span><span> {</span></span>
+<span class="giallo-l"><span>                std</span><span>.</span><span>sys</span><span class="z-l-11 z-d-9">.Stdio</span><span>.</span><span class="z-l-3 z-d-3">eprintln</span><span>(</span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">http error: </span><span class="z-l-10 z-d-9">$e</span><span class="z-l-4 z-d-5">&quot;</span><span>)</span></span>
+<span class="giallo-l"><span class="z-l-6 z-d-8">                1u8</span></span>
+<span class="giallo-l"><span>            }</span></span>
+<span class="giallo-l"><span>        }</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>The following command builds a WASM <strong>component</strong> implementing the <code>wasi:cli/command@0.2.6</code> world:</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-l-3 z-d-3">blood</span><span class="z-l-4 z-d-5"> build</span><span class="z-l-4 z-d-5"> fetch_demo.main</span><span class="z-l-6 z-d-8"> -</span><span class="z-l-6 z-d-8">-target</span><span class="z-l-4 z-d-5"> wasm32-wasip2</span><span class="z-l-6 z-d-8"> -</span><span class="z-l-6 z-d-8">o</span><span class="z-l-4 z-d-5"> fetch.wasm</span></span></code></pre>
+<p>The Blood compiler now has two different ways to work with WIT interfaces, and they work together seamlessly.</p>
+<h4 id="code-first-components">Code-first components</h4>
+<p>By simply annotating services and layers, they become exported/imported Component Model interfaces. The compiler automatically defines their WIT contracts, and emits a WASM component that is consumable by any other tool or language supporting WebAssembly components.</p>
+<p>Services annotated with <code>@component_import("ns:pkg/iface@ver")</code> or <code>@component_export("ns:pkg/iface@ver")</code> become imported and exported interfaces in the component model. A <code>@component_export</code> on a <strong>layer</strong> implementing an exported <strong>service</strong> exports that implementation through the component boundary.</p>
+<p>A <code>linear struct</code> annotated with <code>@component_resource("ns:pkg/iface@ver")</code> becomes an imported WIT <strong>resource</strong> and similarly, an annotated <code>struct</code> becomes an exported WIT resource.</p>
+<p>Some extra annotations such as <code>@wit(name: "...")</code>, <code>@wit(constructor)</code>, <code>@wit(flags)</code> and <code>@wit(async)</code> (in <code>wasi-p3</code> only) make it possible to map every WIT feature to blood constructs.</p>
+<p>Data types, including complex ones like structs and enums, map naturally to their WIT counterpart. If a method has a <code>fails { E }</code> in its type signature, the WIT signature will contain a <code>result&lt;..., E&gt;</code> result type.</p>
+<p>The following example defines an <strong>exported counter resource</strong> in blood, without any hand-written WIT:</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="Blood"><span class="giallo-l"><span class="z-l-8 z-d-7">namespace</span><span> counter_provider;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>@</span><span>component_resource</span><span>(</span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">demo:res/counters@0.1.0</span><span class="z-l-4 z-d-5">&quot;</span><span>)</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">pub</span><span class="z-l-8 z-d-7"> struct</span><span class="z-l-9 z-d-10"> Counter</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    pub</span><span> value: </span><span class="z-l-2 z-d-10">u32</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    pub</span><span> label: </span><span class="z-l-2 z-d-10">str</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">pub</span><span class="z-l-8 z-d-7"> struct</span><span class="z-l-9 z-d-10"> CounterError</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    pub</span><span> message: </span><span class="z-l-2 z-d-10">str</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>@</span><span>component_export</span><span>(</span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">demo:res/counters@0.1.0</span><span class="z-l-4 z-d-5">&quot;</span><span>, resource: </span><span class="z-l-9 z-d-10">Counter</span><span>)</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">pub</span><span class="z-l-8 z-d-7"> service</span><span class="z-l-9 z-d-10"> CounterApi</span><span> {</span></span>
+<span class="giallo-l"><span>    @</span><span>wit</span><span>(</span><span>constructor</span><span>)</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> new</span><span>(init: </span><span class="z-l-2 z-d-10">u32</span><span>, label: </span><span class="z-l-2 z-d-10">str</span><span>) </span><span>-&gt;</span><span class="z-l-9 z-d-10"> Counter</span></span>
+<span class="giallo-l"><span>    </span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> try_new</span><span>(init: </span><span class="z-l-2 z-d-10">u32</span><span>, label: </span><span class="z-l-2 z-d-10">str</span><span>) </span><span>-&gt;</span><span class="z-l-9 z-d-10"> Counter</span><span class="z-l-8 z-d-7"> fails</span><span> { </span><span class="z-l-9 z-d-10">CounterError</span><span> }</span></span>
+<span class="giallo-l"><span>    </span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> inc</span><span>(</span><span class="z-l-8 z-d-7">mut</span><span> c: </span><span class="z-l-9 z-d-10">Counter</span><span>, by: </span><span class="z-l-2 z-d-10">u32</span><span>) </span><span>-&gt;</span><span class="z-l-2 z-d-10"> u32</span></span>
+<span class="giallo-l"><span>    </span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> absorb</span><span>(</span><span class="z-l-8 z-d-7">mut</span><span> c: </span><span class="z-l-9 z-d-10">Counter</span><span>, </span><span class="z-l-8 z-d-7">move</span><span> other: </span><span class="z-l-9 z-d-10">Counter</span><span>) </span><span>-&gt;</span><span class="z-l-2 z-d-10"> u32</span></span>
+<span class="giallo-l"><span>    </span></span>
+<span class="giallo-l"><span>    @</span><span>wit</span><span>(</span><span>name: </span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">format-counter</span><span class="z-l-4 z-d-5">&quot;</span><span>)</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> describe</span><span>(c: </span><span class="z-l-9 z-d-10">Counter</span><span>) </span><span>-&gt;</span><span class="z-l-2 z-d-10"> str</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>@</span><span>component_export</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">pub</span><span class="z-l-8 z-d-7"> layer</span><span class="z-l-9 z-d-10"> MyCounter</span><span>: </span><span class="z-l-9 z-d-10">CounterApi</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> new</span><span>(init: </span><span class="z-l-2 z-d-10">u32</span><span>, label: </span><span class="z-l-2 z-d-10">str</span><span>) </span><span>-&gt;</span><span class="z-l-9 z-d-10"> Counter</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-9 z-d-10">        Counter</span><span> { value: init, label: label</span><span>.</span><span class="z-l-3 z-d-3">clone</span><span>() }</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>    </span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> try_new</span><span>(init: </span><span class="z-l-2 z-d-10">u32</span><span>, label: </span><span class="z-l-2 z-d-10">str</span><span>) </span><span>-&gt;</span><span class="z-l-9 z-d-10"> Counter</span><span class="z-l-8 z-d-7"> fails</span><span> { </span><span class="z-l-9 z-d-10">CounterError</span><span> } {</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">        if</span><span> label </span><span>==</span><span class="z-l-4 z-d-5"> &quot;</span><span class="z-l-4 z-d-5">&quot;</span><span> { </span><span class="z-l-8 z-d-7">fail</span><span class="z-l-9 z-d-10"> CounterError</span><span> { message: </span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">empty label</span><span class="z-l-4 z-d-5">&quot;</span><span> } }</span></span>
+<span class="giallo-l"><span class="z-l-9 z-d-10">        Counter</span><span> { value: init, label: label</span><span>.</span><span class="z-l-3 z-d-3">clone</span><span>() }</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>    </span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> inc</span><span>(</span><span class="z-l-8 z-d-7">mut</span><span> c: </span><span class="z-l-9 z-d-10">Counter</span><span>, by: </span><span class="z-l-2 z-d-10">u32</span><span>) </span><span>-&gt;</span><span class="z-l-2 z-d-10"> u32</span><span> {</span></span>
+<span class="giallo-l"><span>        c</span><span>.</span><span>value </span><span>=</span><span> c</span><span>.</span><span>value </span><span>+</span><span> by</span></span>
+<span class="giallo-l"><span>        c</span><span>.</span><span>value</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>    </span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> absorb</span><span>(</span><span class="z-l-8 z-d-7">mut</span><span> c: </span><span class="z-l-9 z-d-10">Counter</span><span>, </span><span class="z-l-8 z-d-7">move</span><span> other: </span><span class="z-l-9 z-d-10">Counter</span><span>) </span><span>-&gt;</span><span class="z-l-2 z-d-10"> u32</span><span> {</span></span>
+<span class="giallo-l"><span>        c</span><span>.</span><span>value </span><span>=</span><span> c</span><span>.</span><span>value </span><span>+</span><span> other</span><span>.</span><span>value</span></span>
+<span class="giallo-l"><span>        c</span><span>.</span><span>value</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>    </span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> describe</span><span>(c: </span><span class="z-l-9 z-d-10">Counter</span><span>) </span><span>-&gt;</span><span class="z-l-2 z-d-10"> str</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-4 z-d-5">        &quot;</span><span class="z-l-10 z-d-7">${</span><span class="z-l-4">c</span><span>.</span><span class="z-l-4">label</span><span class="z-l-10 z-d-7">}</span><span class="z-l-4 z-d-5">=</span><span class="z-l-10 z-d-7">${</span><span class="z-l-4">c</span><span>.</span><span class="z-l-4">value</span><span class="z-l-10 z-d-7">}</span><span class="z-l-4 z-d-5">&quot;</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>The WIT specs can be emitted by the compiler if needed (although tools like <code>wasm-tools</code> can also extract it from the generated component itself):</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-l-3 z-d-3">blood</span><span class="z-l-4 z-d-5"> build</span><span class="z-l-4 z-d-5"> counter_provider</span><span class="z-l-6 z-d-8"> -</span><span class="z-l-6 z-d-8">-target</span><span class="z-l-4 z-d-5"> wasm32-wasip2</span><span class="z-l-6 z-d-8"> -</span><span class="z-l-6 z-d-8">-emit</span><span class="z-l-4 z-d-5"> component</span><span class="z-l-6 z-d-8"> -</span><span class="z-l-6 z-d-8">-emit-wit</span><span class="z-l-4 z-d-5"> counters.wit</span><span class="z-l-6 z-d-8"> -</span><span class="z-l-6 z-d-8">o</span><span class="z-l-4 z-d-5"> counter-provider.wasm</span></span></code></pre><h4 id="external-wit-specifications">External WIT specifications</h4>
+<p>Sometimes we already have a WIT specification, or a WASM component that you want to interface with. In this case the compiler can be pointed to these specifications, and it generates the proper high-level typed binding code automatically from them.</p>
+<p>In the <code>package.blood</code> file, we can declaratively point to a WIT root (or WASM component) and the compiler will generate the same service/layer bindings that it would do with the code-first component import and export annotations. The resolved WIT world coming from the <code>package.blood</code> lists and the one defined in code get merged into a single resolved WIT world of the blood component.</p>
+<p>For example, we may have a WIT file defining an exported <code>echo</code> function:</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="wit"><span class="giallo-l"><span class="z-l-7 z-l-i z-d-4 z-d-i">// app/wit/world.wit</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">package</span><span class="z-l-9 z-d-10"> demo</span><span>:</span><span class="z-l-9 z-d-10">app</span><span>@</span><span class="z-l-6 z-d-8">0.1.0;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">interface</span><span class="z-l-9 z-d-10"> api</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-3 z-d-3">    echo</span><span>:</span><span class="z-l-8 z-d-7"> func</span><span>(</span><span class="z-d-9 z-d-i">msg</span><span>:</span><span class="z-l-9 z-d-10"> string</span><span>)</span><span> -&gt;</span><span class="z-l-9 z-d-10"> string</span><span>;</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">world</span><span class="z-l-9 z-d-10"> svc</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    export</span><span class="z-l-11 z-d-10"> api</span><span>;</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>and a <code>package.blood</code> referring to this:</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="Blood"><span class="giallo-l"><span class="z-l-7 z-l-i z-d-4 z-d-i">// app/package.blood</span></span>
+<span class="giallo-l"><span class="z-l-9 z-d-10">Package</span><span> {</span></span>
+<span class="giallo-l"><span>    name: </span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">hybrid_svc</span><span class="z-l-4 z-d-5">&quot;</span><span>,</span></span>
+<span class="giallo-l"><span>    version: </span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">0.1.0</span><span class="z-l-4 z-d-5">&quot;</span><span>,</span></span>
+<span class="giallo-l"><span>    wit: [</span><span class="z-l-9 z-d-10">Wit</span><span> { path: </span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">wit</span><span class="z-l-4 z-d-5">&quot;</span><span>, world: </span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">svc</span><span class="z-l-4 z-d-5">&quot;</span><span>, ns: </span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">svc.wit</span><span class="z-l-4 z-d-5">&quot;</span><span> }],</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>Then we can implement this <code>echo</code> function directly by writing a <strong>layer</strong>, and add additional code-first defined exports as well:</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="Blood"><span class="giallo-l"><span class="z-l-7 z-l-i z-d-4 z-d-i">// app/main.blood</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">namespace</span><span> hybrid_svc;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-7 z-l-i z-d-4 z-d-i">// 1. Implement the external WIT-First export</span></span>
+<span class="giallo-l"><span>@</span><span>component_export</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">pub</span><span class="z-l-8 z-d-7"> layer</span><span class="z-l-9 z-d-10"> MyApi</span><span>: svc</span><span>.</span><span>wit</span><span class="z-l-11 z-d-9">.Api</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> echo</span><span>(msg: </span><span class="z-l-2 z-d-10">str</span><span>) </span><span>-&gt;</span><span class="z-l-2 z-d-10"> str</span><span> { </span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">echo:</span><span class="z-l-10 z-d-7">${</span><span class="z-l-4">msg</span><span class="z-l-10 z-d-7">}</span><span class="z-l-4 z-d-5">&quot;</span><span> }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-7 z-l-i z-d-4 z-d-i">// 2. Add an extra Code-First export not in world.wit</span></span>
+<span class="giallo-l"><span>@</span><span>component_export</span><span>(</span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">demo:admin/health@0.1.0</span><span class="z-l-4 z-d-5">&quot;</span><span>)</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">pub</span><span class="z-l-8 z-d-7"> service</span><span class="z-l-9 z-d-10"> Health</span><span> {</span></span>
+<span class="giallo-l"><span>    @</span><span>wit</span><span>(</span><span>name: </span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">check-now</span><span class="z-l-4 z-d-5">&quot;</span><span>)</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> check_status</span><span>() </span><span>-&gt;</span><span class="z-l-2 z-d-10"> i64</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-7 z-l-i z-d-4 z-d-i">// 3. Use std.sys.Clock naturally — auto-wired AND auto-merged into the component world!</span></span>
+<span class="giallo-l"><span>@</span><span>component_export</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">pub</span><span class="z-l-8 z-d-7"> layer</span><span class="z-l-9 z-d-10"> MyHealth</span><span>: </span><span class="z-l-9 z-d-10">Health</span><span class="z-l-8 z-d-7"> needs</span><span> { std</span><span>.</span><span>sys</span><span class="z-l-11 z-d-9">.Clock</span><span> } {</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> check_status</span><span>() </span><span>-&gt;</span><span class="z-l-2 z-d-10"> i64</span><span> {</span></span>
+<span class="giallo-l"><span>        std</span><span>.</span><span>sys</span><span class="z-l-11 z-d-9">.Clock</span><span>.</span><span class="z-l-3 z-d-3">wall</span><span>()</span><span>.</span><span>ns</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>The resulting component will export both <code>demo:app/api@0.1.0</code> and <code>demo:admin/health@0.1.0</code>, as well as import some WASI interfaces used by the standard library of blood.</p>
+<h3 id="wasi-p3-support-with-async-futures-and-streams">WASI-P3 support with async, futures and streams</h3>
+<p>The latest version of the WASI interfaces and the Component Model itself support declaring functions as <code>async</code>, and define two new types that can be used in the type signatures: <code>future&lt;&gt;</code> and <code>stream&lt;&gt;</code>. Both the standard interfaces of WASI, and our Golem interfaces take advantage of these features now.</p>
+<p>So selecting the <code>wasm32-wasip3</code> target in blood enables support for these features on the Component Model level, and uses the new, 0.3 version of the WASI interfaces for implementing the standard library (including the new, streaming <code>wasi-http</code> interface that is bound to the standard http client of blood).</p>
+<p>Instead of introducing colored async/await to blood, we rely on Blood's upstream suspension analysis to detect code that suspends on async WASI P3 calls to get them compiled to a stackless continuation state machine, using the WASI P3 async primitives.</p>
+<p>Functions marked with <code>@wit(async)</code> are exported as async WIT functions.</p>
+<p>For example the following snippet implements an async <code>consume</code> function, that takes a <code>stream&lt;u8&gt;</code> and a <code>future&lt;string&gt;</code> parameters on the exported component-model interface:</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="Blood"><span class="giallo-l"><span class="z-l-7 z-l-i z-d-4 z-d-i">// cons/main.blood</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">namespace</span><span> stream_consumer;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>@</span><span>component_export</span><span>(</span><span class="z-l-4 z-d-5">&quot;</span><span class="z-l-4 z-d-5">demo:pipe/worker@0.1.0</span><span class="z-l-4 z-d-5">&quot;</span><span>)</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">pub</span><span class="z-l-8 z-d-7"> service</span><span class="z-l-9 z-d-10"> Worker</span><span> {</span></span>
+<span class="giallo-l"><span>    @</span><span>wit</span><span>(</span><span>async</span><span>)</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> consume</span><span>(</span><span class="z-l-8 z-d-7">move</span><span> data: std</span><span>.</span><span>wasm</span><span>.</span><span>p3</span><span class="z-l-11 z-d-9">.ByteStreamReader</span><span>, </span><span class="z-l-8 z-d-7">move</span><span> note: std</span><span>.</span><span>wasm</span><span>.</span><span>p3</span><span class="z-l-11 z-d-9">.FutureReader</span><span>&lt;</span><span class="z-l-2 z-d-10">str</span><span>&gt;</span><span>) </span><span>-&gt;</span><span class="z-l-2 z-d-10"> str</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>@</span><span>component_export</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">pub</span><span class="z-l-8 z-d-7"> layer</span><span class="z-l-9 z-d-10"> LiveWorker</span><span>: </span><span class="z-l-9 z-d-10">Worker</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">    fn</span><span class="z-l-3 z-d-3"> consume</span><span>(</span><span class="z-l-8 z-d-7">move</span><span> data: std</span><span>.</span><span>wasm</span><span>.</span><span>p3</span><span class="z-l-11 z-d-9">.ByteStreamReader</span><span>, </span><span class="z-l-8 z-d-7">move</span><span> note: std</span><span>.</span><span>wasm</span><span>.</span><span>p3</span><span class="z-l-11 z-d-9">.FutureReader</span><span>&lt;</span><span class="z-l-2 z-d-10">str</span><span>&gt;</span><span>) </span><span>-&gt;</span><span class="z-l-2 z-d-10"> str</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">        let</span><span> bytes </span><span>=</span><span> data</span><span>.</span><span class="z-l-3 z-d-3">read_all</span><span>()</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">        let</span><span> body </span><span>=</span><span> (</span><span class="z-l-8 z-d-7">try</span><span> std</span><span>.</span><span>text</span><span>.</span><span class="z-l-3 z-d-3">from_utf8_slice</span><span>(bytes[</span><span>..</span><span>]))</span><span>.</span><span class="z-l-3 z-d-3">ok</span><span>() </span><span>??</span><span class="z-l-4 z-d-5"> &quot;</span><span class="z-l-4 z-d-5">&quot;</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">        let</span><span> tag </span><span>=</span><span> std</span><span>.</span><span>wasm</span><span>.</span><span>p3</span><span>.</span><span class="z-l-3 z-d-3">string_future_read</span><span>(</span><span class="z-l-8 z-d-7">move</span><span> note) </span><span>??</span><span class="z-l-4 z-d-5"> &quot;</span><span class="z-l-4 z-d-5">missing</span><span class="z-l-4 z-d-5">&quot;</span></span>
+<span class="giallo-l"><span class="z-l-4 z-d-5">        &quot;</span><span class="z-l-10 z-d-7">${</span><span class="z-l-4">tag</span><span class="z-l-10 z-d-7">}</span><span class="z-l-4 z-d-5">:</span><span class="z-l-10 z-d-7">${</span><span class="z-l-4">body</span><span class="z-l-10 z-d-7">}</span><span class="z-l-4 z-d-5">&quot;</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre><h2 id="what-s-next">What's next?</h2>
+<p>The fork is in <a rel="external" href="https://github.com/vigoo/blood">https://github.com/vigoo/blood</a> and the changes are in a <a rel="external" href="https://github.com/vigoo/blood/pull/1">pull request</a>. If this becomes part of the official Blood compiler, the whole ecosystem using server-side WASM for sandboxing, durable execution and more could use blood as a first-class language. Golem would definitely have it as a built-in option.</p>
+
+
+    </article>
+
+    </main>
+
+    
+    <footer class="ftr">
+        <p>&copy; Daniel Vigovszky &middot; <a href="https://blog.vigoo.dev/atom.xml">Atom feed</a></p>
+    </footer>
+    
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var langNames = {
+            "typescript": "TypeScript", "ts": "TypeScript",
+            "rust": "Rust",
+            "scala": "Scala",
+            "moonbit": "MoonBit", "MoonBit": "MoonBit"
+        };
+        var allTabs = [];
+        var tabCounter = 0;
+        document.querySelectorAll(".code-tabs").forEach(function (tabs) {
+            var blocks = tabs.querySelectorAll("pre");
+            if (blocks.length === 0) return;
+            var nav = document.createElement("div");
+            nav.className = "code-tabs-nav";
+            nav.setAttribute("role", "tablist");
+            var langs = [];
+            blocks.forEach(function(pre, i) {
+                var code = pre.querySelector("code");
+                var lang = code ? (code.getAttribute("data-lang") || "") : "";
+                langs.push(lang);
+                var label = langNames[lang] || lang || ("Tab " + (i + 1));
+                var btn = document.createElement("button");
+                var btnId = "code-tab-" + (tabCounter++);
+                btn.id = btnId;
+                btn.className = "code-tab-btn" + (i === 0 ? " active" : "");
+                btn.setAttribute("data-lang", lang);
+                btn.setAttribute("role", "tab");
+                btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+                btn.textContent = label;
+                nav.appendChild(btn);
+                pre.setAttribute("role", "tabpanel");
+                pre.setAttribute("aria-labelledby", btnId);
+                pre.style.display = i === 0 ? "" : "none";
+            });
+            tabs.insertBefore(nav, tabs.firstChild);
+            allTabs.push({ nav: nav, blocks: blocks, langs: langs });
+        });
+        function activateLang(lang) {
+            allTabs.forEach(function(t) {
+                var found = t.langs.indexOf(lang);
+                if (found === -1) return;
+                t.nav.querySelectorAll(".code-tab-btn").forEach(function(b) {
+                    b.classList.remove("active");
+                    b.setAttribute("aria-selected", "false");
+                });
+                var active = t.nav.querySelector('.code-tab-btn[data-lang="' + lang + '"]');
+                active.classList.add("active");
+                active.setAttribute("aria-selected", "true");
+                t.blocks.forEach(function(pre, i) { pre.style.display = i === found ? "" : "none"; });
+            });
+        }
+        allTabs.forEach(function(t) {
+            t.nav.addEventListener("click", function(e) {
+                if (e.target.tagName !== "BUTTON") return;
+                activateLang(e.target.getAttribute("data-lang"));
+            });
+        });
+
+        var themeToggle = document.getElementById("theme-toggle");
+        if (themeToggle) {
+            themeToggle.addEventListener("click", function () {
+                var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", next);
+                try { localStorage.setItem("theme", next); } catch (e) {}
+                var light = document.querySelector('link[href*="giallo-light"]');
+                var dark = document.querySelector('link[href*="giallo-dark"]');
+                if (light && dark) {
+                    light.media = next === "dark" ? "not all" : "all";
+                    dark.media = next === "dark" ? "all" : "not all";
+                }
+            });
+        }
+    });
+    </script>
+</body>
+</html>
