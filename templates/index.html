@@ -145,7 +145,7 @@
     <main>
         {% block main %}
         <section class="post-list">
-            <h2>Recent blog posts</h2>
+            <h2 class="page-heading">Recent blog posts</h2>
             {% set posts = get_section(path="posts/_index.md") %}
             {% set_global recent_count = 0 %}
             {% for page in posts.pages %}

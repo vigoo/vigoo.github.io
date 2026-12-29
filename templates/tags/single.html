@@ -5,7 +5,7 @@
 {% endblock rss %}
 {% block main %}
     <section class="post-list">
-        <h2>Blog posts tagged with {{term.name }}</h2>
+        <h1>Blog posts tagged with {{term.name }}</h1>
         <ul>
         {% for page in term.pages %}
             {% include "partials/post-list-item.html" %}

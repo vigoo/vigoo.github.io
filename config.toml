@@ -15,6 +15,7 @@ taxonomies = [{ name = "tags", feed = true }]
 style = "class"
 light_theme = "one-light"
 dark_theme = "one-dark-pro"
+extra_grammars = ["syntaxes/blood.tmLanguage.json"]
 
 [extra]
 

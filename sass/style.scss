@@ -90,6 +90,10 @@ $poppins: "Poppins", "helvetica neue", helvetica, arial, sans-serif;
 
 $content-width: 48rem;
 
+html {
+    scrollbar-gutter: stable;
+}
+
 body {
     font-family: $poppins;
     margin: 0px;
@@ -99,6 +103,15 @@ body {
 
 h1 {
     font-family: $iosevka;
+}
+
+main h1,
+main .page-heading {
+    font-family: $iosevka;
+    font-size: xx-large;
+    font-weight: bold;
+    margin-top: 1.25rem;
+    margin-bottom: 1rem;
 }
 
 .post {
@@ -251,6 +264,7 @@ h1 {
     .site-title {
         font-family: $iosevka;
         font-size: 1.5rem;
+        font-weight: bold;
         margin: 0;
         padding-top: 16px;
     }
